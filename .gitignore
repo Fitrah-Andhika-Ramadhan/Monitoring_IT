@@ -36,3 +36,11 @@ build/
 _codex_tmp/
 *.tmp
 ~$*
+
+# Laravel src
+src/.env
+src/public/build
+src/node_modules
+src/vendor
+src/storage/logs/*.log
+
