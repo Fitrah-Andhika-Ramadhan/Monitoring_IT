@@ -45,13 +45,8 @@ Monitoring_IT/
 
 Baca [`CONTRIBUTING.md`](CONTRIBUTING.md) untuk aturan branch, commit message, dan pull request.
 
-## Referensi Dokumen
 
-- Analisis Jabatan Staf IT – Programmer Web RC3ID (HR, Des 2026)
-- Form evaluasi FR-HR-1.3
-- UU 27/2022 tentang Pelindungan Data Pribadi
-- PP 35/2021
 
 ---
 
-*Dikelola oleh: Fitrah Andhika Ramadhan — Staf IT RC3ID UNPAD*
+*Dikelola oleh: Fitrah Andhika Ramadhan 
