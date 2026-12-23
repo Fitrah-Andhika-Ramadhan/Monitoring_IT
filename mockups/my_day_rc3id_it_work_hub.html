@@ -1,0 +1,699 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Day — RC3ID IT Work Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar-bg': '#0B3D39',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-active': '#13524D',
+        'sidebar-muted': '#A7CBC7',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#A56A07',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#DC2626',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'teal-900': '#0B3D39',
+        'teal-700': '#0F766E',
+        'teal-500': '#14B8A6',
+        'teal-300': '#5EEAD4',
+        'teal-100': '#CCFBF1',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F4F1',
+        'light-on-primary-container': '#0B3D39',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2937',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF2F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#6B7280',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-padding': '24px',
+        'sidebar-width': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (240px, #0B3D39) -->
+    <aside id="app-sidebar" class="w-full lg:w-sidebar-width lg:min-h-[1024px] bg-sidebar-bg text-on-sidebar flex-shrink-0 flex flex-col justify-between border-b lg:border-b-0 border-sidebar-active" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="px-4 py-5 flex items-center justify-between border-b border-sidebar-active">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary flex-shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-sidebar leading-tight" data-design-text-token="title-md">RC3ID IT Hub</span>
+              <span class="font-label text-label-sm text-sidebar-muted" data-design-text-token="label-sm">Staff Workspace</span>
+            </div>
+          </div>
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-sidebar hover:bg-sidebar-active">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav id="sidebar-nav" aria-label="Main navigation" class="hidden lg:flex flex-col gap-gutter-xs p-3">
+          <a href="#my-day" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">My Day</span>
+          </a>
+          <a href="#tickets-board" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg">Tickets Board</span>
+          </a>
+          <a href="#releases-deploy" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-lg">Releases &amp; Deploy</span>
+          </a>
+          <a href="#uptime-alerts" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Uptime &amp; Alerts</span>
+          </a>
+          <a href="#security-queue" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg">Security Queue</span>
+          </a>
+          <a href="#backups" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backup</span>
+            <span data-design-text-token="label-lg">Backups</span>
+          </a>
+          <a href="#documentation" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Documentation</span>
+          </a>
+          <a href="#idp-progress" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">IDP Progress</span>
+          </a>
+
+          <div class="my-2 border-t border-sidebar-active"></div>
+
+          <a href="#reports-hr" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Reports (HR view)</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Staff Identity Footer -->
+      <div class="hidden lg:flex items-center gap-gutter-sm px-4 py-4 border-t border-sidebar-active">
+        <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm flex-shrink-0">
+          FR
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-on-sidebar truncate" data-design-text-token="label-lg">Fitrah</span>
+          <span class="font-label text-label-sm text-sidebar-muted truncate" data-design-text-token="label-sm">Staf IT · Programmer Web</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="bg-light-surface border-b border-light-outline-variant px-page-padding py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">RC3ID IT Work Hub</span>
+          <span class="text-light-outline-variant" aria-hidden="true">/</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">My Day</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Tue, 22 Dec 2026</span>
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-new-ticket-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New ticket</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Canvas -->
+      <main class="flex-1 p-page-padding">
+        <!-- 2-Column Layout: Fluid Main + 320px Right Rail -->
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-gutter-md items-start">
+
+          <!-- LEFT (Main Column) -->
+          <div class="flex flex-col gap-gutter-md min-w-0">
+
+            <!-- Page Heading -->
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-light-on-surface tabular-nums text-balance" data-design-text-token="headline-lg">
+                Tuesday, 22 Dec · Fitrah (Staf IT)
+              </h1>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Daily workspace · KPI reports auto-sync
+              </span>
+            </div>
+
+            <!-- 1) Active Tickets List (4 rows) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm overflow-hidden">
+              <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Active tickets</h2>
+                  <!-- COMPONENT: badge-numeric -->
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums">
+                    <span data-design-text-token="label-sm">4</span>
+                  </span>
+                </div>
+                <a href="#tickets-board" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Open board</a>
+              </header>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-lg py-2.5 font-label text-label-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm">ID</span>
+                      </th>
+                      <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm">Task</span>
+                      </th>
+                      <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm">Priority</span>
+                      </th>
+                      <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant">
+                        <span data-design-text-token="label-sm">Due</span>
+                      </th>
+                      <th scope="col" class="px-gutter-lg py-2.5 font-label text-label-sm text-light-on-surface-variant text-right">
+                        <span data-design-text-token="label-sm">Status</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <!-- Row 1 -->
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="mono-sm">TKT-142</span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-md text-light-on-surface">
+                        <span data-design-text-token="body-md">Fix broken image on Career portal</span>
+                      </td>
+                      <td class="px-4 py-3 whitespace-nowrap">
+                        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">High</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="body-sm">Today</span>
+                      </td>
+                      <td class="px-gutter-lg py-3 text-right whitespace-nowrap">
+                        <span data-component-id="badge-status-primary" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm">Doing</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <!-- Row 2 -->
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="mono-sm">TKT-145</span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-md text-light-on-surface">
+                        <span data-design-text-token="body-md">Update CMS plugin</span>
+                      </td>
+                      <td class="px-4 py-3 whitespace-nowrap">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Medium</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="body-sm">23 Dec</span>
+                      </td>
+                      <td class="px-gutter-lg py-3 text-right whitespace-nowrap">
+                        <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-outline" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm">To do</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <!-- Row 3 -->
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="mono-sm">TKT-139</span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-md text-light-on-surface">
+                        <span data-design-text-token="body-md">Sync ATS applicant CSV export</span>
+                      </td>
+                      <td class="px-4 py-3 whitespace-nowrap">
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Medium</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="body-sm">24 Dec</span>
+                      </td>
+                      <td class="px-gutter-lg py-3 text-right whitespace-nowrap">
+                        <span data-component-id="badge-warning-pill" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm">Waiting approval</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <!-- Row 4 -->
+                    <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="mono-sm">TKT-148</span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-md text-light-on-surface">
+                        <span data-design-text-token="body-md">Verify SiGaP TB staging redirect</span>
+                      </td>
+                      <td class="px-4 py-3 whitespace-nowrap">
+                        <span data-component-id="badge-low" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Low</span>
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                        <span data-design-text-token="body-sm">26 Dec</span>
+                      </td>
+                      <td class="px-gutter-lg py-3 text-right whitespace-nowrap">
+                        <span data-component-id="badge-status-neutral-2" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-light-outline" aria-hidden="true"></span>
+                          <span data-design-text-token="label-sm">To do</span>
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- 2) Release in progress card (v2.4) -->
+            <article data-component-id="card-elevated-release" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Release in progress</h2>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">v2.4</span>
+                </div>
+                <span id="release-progress-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 / 5 complete</span>
+              </header>
+
+              <!-- Flat Teal Progress Bar -->
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" aria-hidden="true">
+                <div id="release-progress-bar" class="h-full bg-light-primary transition-colors duration-state-change" style="width: 40%;"></div>
+              </div>
+
+              <!-- Clickable Checklist Steps -->
+              <ul id="release-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+                <li>
+                  <button type="button" data-checked="true" class="release-step w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-light-primary transition-colors duration-state-change">
+                    <span class="step-icon material-symbols-outlined text-[18px] text-success flex-shrink-0" aria-hidden="true">check_circle</span>
+                    <span class="step-label font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Unit tests passed</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-checked="true" class="release-step w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low text-left hover:border-light-primary transition-colors duration-state-change">
+                    <span class="step-icon material-symbols-outlined text-[18px] text-success flex-shrink-0" aria-hidden="true">check_circle</span>
+                    <span class="step-label font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Staging passed</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-checked="false" class="release-step w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface text-left hover:border-light-primary transition-colors duration-state-change">
+                    <span class="step-icon material-symbols-outlined text-[18px] text-light-on-surface-variant flex-shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                    <span class="step-label font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Supervisor approval</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-checked="false" class="release-step w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface text-left hover:border-light-primary transition-colors duration-state-change">
+                    <span class="step-icon material-symbols-outlined text-[18px] text-light-on-surface-variant flex-shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                    <span class="step-label font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Production deploy</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" data-checked="false" class="release-step w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded border border-light-outline-variant bg-light-surface text-left hover:border-light-primary transition-colors duration-state-change">
+                    <span class="step-icon material-symbols-outlined text-[18px] text-light-on-surface-variant flex-shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                    <span class="step-label font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Release notes</span>
+                  </button>
+                </li>
+              </ul>
+            </article>
+
+            <!-- 3) Scheduled today strip -->
+            <section aria-label="Scheduled today" class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">schedule</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Scheduled today</h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">backup</span>
+                  <span data-design-text-token="label-sm">Backup reminder · 23:00 WIB</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-sm">SSL expiry check · rc3id.ac.id</span>
+                </span>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- RIGHT COLUMN (320px Rail) -->
+          <div class="flex flex-col gap-gutter-md">
+
+            <!-- 1) Live alerts card -->
+            <article data-component-id="card-elevated-alerts" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Live alerts</h2>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 active</span>
+              </header>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-center gap-gutter-sm p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span data-component-id="badge-dot-error" data-component-type="badge" data-component-variant="error" role="status" aria-label="Uptime warning" class="inline-block w-2.5 h-2.5 rounded-full bg-danger flex-shrink-0"></span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">rc3id.ac.id slow response</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1,420ms · 09:42 WIB</span>
+                  </div>
+                </li>
+
+                <li class="flex items-center gap-gutter-sm p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span data-component-id="badge-dot-warning" data-component-type="badge" data-component-variant="warning" role="status" aria-label="SSL expiry warning" class="inline-block w-2.5 h-2.5 rounded-full bg-warning flex-shrink-0"></span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">SSL renew in 12 days</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">career.rc3id.ac.id</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- 2) Security queue mini list -->
+            <article data-component-id="card-elevated-security" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Security queue</h2>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+                  <span data-design-text-token="label-sm">Target ≤7 days</span>
+                </span>
+              </header>
+
+              <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Critical</span>
+                  <span class="font-mono text-mono-sm text-danger tabular-nums" data-design-text-token="mono-sm">4 days open</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                  Patch OpenSSL library on SiGaP TB staging node
+                </p>
+              </div>
+            </article>
+
+            <!-- 3) Auto work log draft card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface rounded-md border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Auto work log draft</h2>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">&lt; 2 min</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Captured from today&#39;s tickets &amp; releases. Review &amp; confirm.
+                </p>
+              </header>
+
+              <!-- Captured Activities -->
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Item 1 -->
+                <div class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">TKT-142</span>
+                    <input type="text" aria-label="Duration for TKT-142" value="1h 45m" class="w-20 px-2 py-0.5 text-right rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Fix broken image on Career portal</span>
+                  <select aria-label="Task category for TKT-142" class="w-full mt-1 rounded border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface py-1 px-2 focus:border-light-primary focus:ring-light-primary">
+                    <option value="1" selected>1 · Bugfix &amp; Maintenance</option>
+                    <option value="2">2 · Feature &amp; Portal Dev</option>
+                    <option value="3">3 · Release &amp; Deploy</option>
+                    <option value="4">4 · Server &amp; Infra Ops</option>
+                    <option value="5">5 · Security &amp; Patching</option>
+                    <option value="6">6 · Backup &amp; Recovery</option>
+                    <option value="7">7 · Documentation</option>
+                    <option value="8">8 · Support &amp; Access</option>
+                    <option value="9">9 · IDP &amp; Learning</option>
+                  </select>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">REL-v2.4</span>
+                    <input type="text" aria-label="Duration for REL-v2.4" value="1h 15m" class="w-20 px-2 py-0.5 text-right rounded border border-light-outline-variant bg-light-surface font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Staging deploy &amp; unit test verification</span>
+                  <select aria-label="Task category for REL-v2.4" class="w-full mt-1 rounded border border-light-outline-variant bg-light-surface font-label text-label-sm text-light-on-surface py-1 px-2 focus:border-light-primary focus:ring-light-primary">
+                    <option value="1">1 · Bugfix &amp; Maintenance</option>
+                    <option value="2">2 · Feature &amp; Portal Dev</option>
+                    <option value="3" selected>3 · Release &amp; Deploy</option>
+                    <option value="4">4 · Server &amp; Infra Ops</option>
+                    <option value="5">5 · Security &amp; Patching</option>
+                    <option value="6">6 · Backup &amp; Recovery</option>
+                    <option value="7">7 · Documentation</option>
+                    <option value="8">8 · Support &amp; Access</option>
+                    <option value="9">9 · IDP &amp; Learning</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Confirmation Banner (hidden until clicked) -->
+              <div id="worklog-confirmed-banner" hidden class="p-2.5 rounded bg-success-container text-on-success-container flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Day confirmed · synced to KPIs</span>
+                </div>
+                <button id="undo-confirm-btn" type="button" class="font-label text-label-sm underline">Edit</button>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Total: 3h 00m</span>
+                <!-- COMPONENT: button-primary -->
+                <button id="confirm-day-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-teal-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Confirm day</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Lightweight New Ticket Modal -->
+  <div id="new-ticket-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/40 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface rounded-md border border-light-outline-variant shadow-lg w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="modal-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Create new ticket</h2>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Title</span>
+          <input type="text" placeholder="e.g. Update SSL cert on career portal" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">System</span>
+            <select class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option>Career RC3ID</option>
+              <option>ATS recruitment</option>
+              <option>SiGaP TB portal</option>
+              <option>Internal apps</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Priority</span>
+            <select class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">Cancel</button>
+        <button id="save-modal-btn" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-teal-900">Create ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile nav toggle
+      var navToggle = document.getElementById('mobile-nav-toggle');
+      var sidebarNav = document.getElementById('sidebar-nav');
+      if (navToggle && sidebarNav) {
+        navToggle.addEventListener('click', function () {
+          sidebarNav.classList.toggle('hidden');
+        });
+      }
+
+      // Clickable release checklist steps
+      var steps = document.querySelectorAll('.release-step');
+      var progressCount = document.getElementById('release-progress-count');
+      var progressBar = document.getElementById('release-progress-bar');
+
+      function updateReleaseProgress() {
+        var total = steps.length;
+        var done = 0;
+        steps.forEach(function (btn) {
+          if (btn.getAttribute('data-checked') === 'true') done++;
+        });
+        if (progressCount) progressCount.textContent = done + ' / ' + total + ' complete';
+        if (progressBar) progressBar.style.width = Math.round((done / total) * 100) + '%';
+      }
+
+      steps.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isChecked = btn.getAttribute('data-checked') === 'true';
+          var next = !isChecked;
+          btn.setAttribute('data-checked', next ? 'true' : 'false');
+          var icon = btn.querySelector('.step-icon');
+          if (icon) {
+            icon.textContent = next ? 'check_circle' : 'radio_button_unchecked';
+            icon.classList.toggle('text-success', next);
+            icon.classList.toggle('text-light-on-surface-variant', !next);
+          }
+          btn.classList.toggle('bg-light-surface-container-low', next);
+          btn.classList.toggle('bg-light-surface', !next);
+          updateReleaseProgress();
+        });
+      });
+
+      // Confirm day toggle
+      var confirmBtn = document.getElementById('confirm-day-btn');
+      var confirmBanner = document.getElementById('worklog-confirmed-banner');
+      var undoBtn = document.getElementById('undo-confirm-btn');
+
+      if (confirmBtn && confirmBanner) {
+        confirmBtn.addEventListener('click', function () {
+          confirmBanner.hidden = false;
+          confirmBtn.disabled = true;
+          confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        });
+      }
+      if (undoBtn && confirmBtn && confirmBanner) {
+        undoBtn.addEventListener('click', function () {
+          confirmBanner.hidden = true;
+          confirmBtn.disabled = false;
+          confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        });
+      }
+
+      // New ticket modal
+      var modal = document.getElementById('new-ticket-modal');
+      var openModalBtn = document.getElementById('open-new-ticket-btn');
+      var closeModalBtn = document.getElementById('close-modal-btn');
+      var cancelModalBtn = document.getElementById('cancel-modal-btn');
+      var saveModalBtn = document.getElementById('save-modal-btn');
+
+      function closeModal() {
+        if (modal) modal.hidden = true;
+      }
+      if (openModalBtn && modal) {
+        openModalBtn.addEventListener('click', function () {
+          modal.hidden = false;
+        });
+      }
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+      if (saveModalBtn) saveModalBtn.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>
