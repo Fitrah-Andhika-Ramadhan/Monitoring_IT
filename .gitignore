@@ -1,0 +1,38 @@
+# ── OS ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Secrets & credentials ───────────────────────────
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*_token*.txt
+*access_token*
+
+# ── Dependencies ────────────────────────────────────
+node_modules/
+vendor/
+
+# ── Build output ────────────────────────────────────
+dist/
+build/
+*.log
+
+# ── Database dumps ──────────────────────────────────
+*.sql
+*.dump
+
+# ── Temp & cache ────────────────────────────────────
+_codex_tmp/
+*.tmp
+~$*
