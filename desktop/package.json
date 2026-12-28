@@ -1,0 +1,63 @@
+{
+  "name": "rc3id-it-work-hub",
+  "version": "1.0.0",
+  "description": "RC3ID IT Work Hub — Desktop App untuk Staf IT RC3ID UNPAD",
+  "main": "electron/main.js",
+  "author": {
+    "name": "Fitrah Andhika Ramadhan",
+    "email": "fitrahramdhan31@gmail.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --win --x64 --dir"
+  },
+  "build": {
+    "appId": "id.unpad.rc3id.it-work-hub",
+    "productName": "RC3ID IT Work Hub",
+    "copyright": "Copyright © 2026 RC3ID UNPAD",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "assets/**/*",
+      "php/**/*",
+      "app/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "php",
+        "to": "php",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "app",
+        "to": "app",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RC3ID IT Work Hub",
+      "installerHeaderIcon": "assets/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

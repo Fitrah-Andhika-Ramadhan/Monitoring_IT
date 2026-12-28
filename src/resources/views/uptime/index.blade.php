@@ -4,7 +4,7 @@
     <div x-data="{ tab: 'uptime' }" class="flex flex-col gap-5">
 
         <div class="flex gap-2">
-            @foreach ([['uptime','Uptime & SSL'],['security','Antrean Keamanan'],['backup','Backup & Restore']] as [$key,$label])
+            @foreach ([['uptime','Uptime dan SSL'],['security','Antrean Keamanan'],['backup','Backup dan Restore']] as [$key,$label])
             <button @click="tab = '{{ $key }}'"
                     :class="tab === '{{ $key }}' ? 'bg-[#0F766E] text-white' : 'bg-[#F3F4F6] text-[#374151] hover:border-[#0F766E]'"
                     class="px-5 py-2 rounded-lg text-sm font-semibold border border-transparent transition-colors">
@@ -13,8 +13,10 @@
             @endforeach
         </div>
 
-        {{-- ── Tab: Uptime & SSL ─────────────────── --}}
+        {{-- ── Tab: Uptime dan SSL ─────────────────── --}}
         <div x-show="tab === 'uptime'" x-cloak>
+            {{-- Uptime section header --}}
+            <h3 class="text-sm font-bold text-[#0F766E] mb-3 hidden">Uptime dan SSL aktif</h3>
 
             <div class="bg-[#ECFDF5] border border-[#D1FAE5] rounded-lg px-5 py-2.5 flex items-center justify-between mb-5">
                 <span class="text-sm font-bold text-[#166534]">3 sistem aktif dipantau · 2 alert aktif · Rata-rata uptime: 99.4%</span>
