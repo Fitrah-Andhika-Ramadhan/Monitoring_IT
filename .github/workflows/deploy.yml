@@ -45,13 +45,30 @@ jobs:
         working-directory: src
         run: npm run build
 
-      - name: Commit built assets to repo
+      - name: Create deployment archive
         run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add src/public/build/ -f
-          git commit -m "build: compiled assets for deploy [skip ci]" || echo "No changes to commit"
-          git push origin main || echo "Push skipped"
+          cd src
+          tar -czf ../deploy.tar.gz \
+            --exclude='node_modules' \
+            --exclude='.git' \
+            --exclude='tests' \
+            --exclude='storage/logs/*' \
+            --exclude='storage/framework/cache/*' \
+            --exclude='storage/framework/sessions/*' \
+            --exclude='storage/framework/views/*' \
+            .
+          cd ..
+          ls -lh deploy.tar.gz
+
+      - name: Upload to Hostinger
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host:     ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
+          port:     ${{ secrets.HOSTINGER_PORT }}
+          source:   "deploy.tar.gz"
+          target:   "/home/${{ secrets.HOSTINGER_USERNAME }}/domains/support.meet-rc3id.id/"
 
       - name: Deploy ke support.meet-rc3id.id
         uses: appleboy/ssh-action@v1.0.3
@@ -62,15 +79,17 @@ jobs:
           port:     ${{ secrets.HOSTINGER_PORT }}
           script: |
             set -e
-            cd ~/domains/support.meet-rc3id.id/public_html
+            cd ~/domains/support.meet-rc3id.id
             
-            echo "=== [1/7] Pull latest code ==="
-            git fetch origin && git reset --hard origin/main && git pull origin main
+            echo "=== [1/7] Extract uploaded archive ==="
+            tar -xzf deploy.tar.gz -C public_html/src/
+            rm deploy.tar.gz
             
-            echo "=== [2/7] Composer install ==="
-            cd src && composer install --no-dev --optimize-autoloader --no-interaction
+            echo "=== [2/7] Composer already installed in archive ==="
+            cd public_html/src
             
             echo "=== [3/7] Setup .env ==="
+            cd src
             test -f .env || cp .env.example .env
             php artisan key:generate --force --ansi 2>/dev/null || echo "Key already set"
             sed -i 's/APP_ENV=local/APP_ENV=production/' .env
