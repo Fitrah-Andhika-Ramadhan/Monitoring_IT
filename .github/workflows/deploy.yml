@@ -1,8 +1,5 @@
 name: Deploy IT Work Hub ke Hostinger
 
-# ── Trigger ──────────────────────────────────────────────────────────────────
-# Otomatis: setiap push ke main
-# Manual  : tombol "Run workflow" di tab Actions GitHub
 on:
   push:
     branches: [ main ]
@@ -19,11 +16,9 @@ jobs:
 
     steps:
 
-      # ── 1. Checkout ────────────────────────────────────────────────────
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ── 2. Setup PHP & Node ────────────────────────────────────────────
       - name: Setup PHP 8.2
         uses: shivammathur/setup-php@v2
         with:
@@ -38,7 +33,6 @@ jobs:
           cache: 'npm'
           cache-dependency-path: src/package-lock.json
 
-      # ── 3. Install dependencies ────────────────────────────────────────
       - name: Install Composer dependencies
         working-directory: src
         run: composer install --no-dev --optimize-autoloader --no-interaction
@@ -47,12 +41,18 @@ jobs:
         working-directory: src
         run: npm ci
 
-      # ── 4. Build assets ────────────────────────────────────────────────
       - name: Build Tailwind + Alpine.js assets
         working-directory: src
         run: npm run build
 
-      # ── 5. Deploy ke Hostinger via SSH ─────────────────────────────────
+      - name: Commit built assets to repo
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add src/public/build/ -f
+          git commit -m "build: compiled assets for deploy [skip ci]" || echo "No changes to commit"
+          git push origin main || echo "Push skipped"
+
       - name: Deploy ke support.meet-rc3id.id
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -62,60 +62,51 @@ jobs:
           port:     ${{ secrets.HOSTINGER_PORT }}
           script: |
             set -e
-
-            # Masuk ke direktori aplikasi
             cd ~/domains/support.meet-rc3id.id/public_html
-
-            echo "=== [1/6] Pull kode terbaru ==="
-            git fetch origin
-            git reset --hard origin/main
-            git pull origin main
-
-            echo "=== [2/6] Install Composer ==="
-            composer install --no-dev --optimize-autoloader --no-interaction
-
-            echo "=== [3/6] Setup .env ==="
-            if [ ! -f .env ]; then
-              cp .env.example .env
-              php artisan key:generate --force
-            fi
-
-            # Update konfigurasi produksi
-            sed -i 's/APP_ENV=local/APP_ENV=production/'   .env
-            sed -i 's/APP_DEBUG=true/APP_DEBUG=false/'     .env
+            
+            echo "=== [1/7] Pull latest code ==="
+            git fetch origin && git reset --hard origin/main && git pull origin main
+            
+            echo "=== [2/7] Composer install ==="
+            cd src && composer install --no-dev --optimize-autoloader --no-interaction
+            
+            echo "=== [3/7] Setup .env ==="
+            test -f .env || cp .env.example .env
+            php artisan key:generate --force --ansi 2>/dev/null || echo "Key already set"
+            sed -i 's/APP_ENV=local/APP_ENV=production/' .env
+            sed -i 's/APP_DEBUG=true/APP_DEBUG=false/' .env
             sed -i 's|APP_URL=.*|APP_URL=https://support.meet-rc3id.id|' .env
-
-            echo "=== [4/6] Database & storage ==="
+            grep -q WEBHOOK_TOKEN .env || echo "WEBHOOK_TOKEN=TWAm3tw1HpblS1Lc57JzQ2JMaTllrGQYrr5GvLcYCUI" >> .env
+            
+            echo "=== [4/7] Database ==="
             touch database/database.sqlite
             php artisan migrate --force
-            php artisan db:seed --force
-            php artisan storage:link || true
-
-            echo "=== [5/6] Build assets & cache ==="
-            npm ci
-            npm run build
+            php artisan storage:link 2>/dev/null || true
+            
+            echo "=== [5/7] Cache optimize ==="
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
+            
+            echo "=== [6/7] Setup public_html index.php ==="
+            cd ~/domains/support.meet-rc3id.id/public_html
+            cat > index.php << 'EOF'
+            <?php
+            use Illuminate\Http\Request;
+            define('LARAVEL_START', microtime(true));
+            if (file_exists($m = __DIR__.'/src/storage/framework/maintenance.php')) require $m;
+            require __DIR__.'/src/vendor/autoload.php';
+            (require_once __DIR__.'/src/bootstrap/app.php')->handleRequest(Request::capture());
+            EOF
+            
+            echo "=== [7/7] Ensure site is LIVE ==="
+            cd src && rm -f storage/framework/down && php artisan up || true
+            echo "✓ Deploy complete: https://support.meet-rc3id.id"
 
-            echo "=== [6/6] Pastikan site LIVE ==="
-            rm -f storage/framework/down 2>/dev/null || true
-            php artisan up || true
-
-            echo "✓ Deploy ke support.meet-rc3id.id selesai!"
-
-      # ── 6. Update URL di .env semua repo setelah deploy ────────────────
-      # (hanya informasi — update manual di Hostinger .env dan GitHub Secrets)
-
-      # ── 7. Notifikasi hasil deploy (opsional) ──────────────────────────
       - name: Notifikasi deploy sukses
         if: success()
-        run: |
-          echo "✓ IT Work Hub berhasil di-deploy ke https://support.meet-rc3id.id"
-          echo "  URL monitor untuk Career RC3ID dan SiGaP TB:"
-          echo "  RC3ID_MONITOR_URL=https://support.meet-rc3id.id"
+        run: echo "✓ IT Work Hub live di https://support.meet-rc3id.id"
 
       - name: Notifikasi deploy gagal
         if: failure()
-        run: |
-          echo "✗ Deploy GAGAL — cek log di atas"
+        run: echo "✗ Deploy GAGAL — cek log di atas"
