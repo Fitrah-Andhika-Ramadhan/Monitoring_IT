@@ -59,7 +59,7 @@
         {{-- Release checklist detail --}}
         <div class="rc-card p-5 col-span-2" x-data="{ rollbackConfirm: false }">
             <div class="flex items-center justify-between mb-1">
-                <h2 class="text-base font-extrabold text-[#1F2937]">Rilis v2.4 · Career RC3ID</h2>
+                <h2 class="text-base font-extrabold text-[#1F2937]">Rilis berjalan — v2.4 Career RC3ID</h2>
                 <span class="rc-badge-warning">IN PROGRESS</span>
             </div>
             <p class="text-xs text-[#6B7280] mb-4">Dibuat: 22 Des 2026 · Staf: Fitrah · Tiket: #T-214, #T-209</p>
