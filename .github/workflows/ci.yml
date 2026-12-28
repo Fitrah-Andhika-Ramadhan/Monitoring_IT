@@ -1,0 +1,60 @@
+name: CI — Test & Lint
+
+# ── Trigger ──────────────────────────────────────────────────────────────────
+on:
+  push:
+    branches: [ develop, 'feat/**', 'fix/**', 'hotfix/**' ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  laravel-test:
+    name: Laravel Tests (PHP 8.2)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_sqlite, sqlite3, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, fileinfo
+          coverage: none
+
+      - name: Install Composer dependencies
+        working-directory: src
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Setup .env
+        working-directory: src
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run migrations
+        working-directory: src
+        run: php artisan migrate --force
+
+      - name: Run PHP tests
+        working-directory: src
+        run: php artisan test --parallel
+
+  lint-markdown:
+    name: Lint Markdown docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli
+
+      - name: Lint docs
+        run: markdownlint docs/**/*.md README.md CONTRIBUTING.md --ignore node_modules
+        continue-on-error: true   # warning saja, tidak gagal build
