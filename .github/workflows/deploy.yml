@@ -1,0 +1,121 @@
+name: Deploy IT Work Hub ke Hostinger
+
+# ── Trigger ──────────────────────────────────────────────────────────────────
+# Otomatis: setiap push ke main
+# Manual  : tombol "Run workflow" di tab Actions GitHub
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-deploy-monitor
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy ke support.meet-rc3id.id
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ── 1. Checkout ────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Setup PHP & Node ────────────────────────────────────────────
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_sqlite, sqlite3, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, fileinfo
+          coverage: none
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: src/package-lock.json
+
+      # ── 3. Install dependencies ────────────────────────────────────────
+      - name: Install Composer dependencies
+        working-directory: src
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Install npm dependencies
+        working-directory: src
+        run: npm ci
+
+      # ── 4. Build assets ────────────────────────────────────────────────
+      - name: Build Tailwind + Alpine.js assets
+        working-directory: src
+        run: npm run build
+
+      # ── 5. Deploy ke Hostinger via SSH ─────────────────────────────────
+      - name: Deploy ke support.meet-rc3id.id
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host:     ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
+          port:     ${{ secrets.HOSTINGER_PORT }}
+          script: |
+            set -e
+
+            # Masuk ke direktori aplikasi
+            cd ~/domains/support.meet-rc3id.id/public_html
+
+            echo "=== [1/6] Pull kode terbaru ==="
+            git fetch origin
+            git reset --hard origin/main
+            git pull origin main
+
+            echo "=== [2/6] Install Composer ==="
+            composer install --no-dev --optimize-autoloader --no-interaction
+
+            echo "=== [3/6] Setup .env ==="
+            if [ ! -f .env ]; then
+              cp .env.example .env
+              php artisan key:generate --force
+            fi
+
+            # Update konfigurasi produksi
+            sed -i 's/APP_ENV=local/APP_ENV=production/'   .env
+            sed -i 's/APP_DEBUG=true/APP_DEBUG=false/'     .env
+            sed -i 's|APP_URL=.*|APP_URL=https://support.meet-rc3id.id|' .env
+
+            echo "=== [4/6] Database & storage ==="
+            touch database/database.sqlite
+            php artisan migrate --force
+            php artisan db:seed --force
+            php artisan storage:link || true
+
+            echo "=== [5/6] Build assets & cache ==="
+            npm ci
+            npm run build
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            echo "=== [6/6] Pastikan site LIVE ==="
+            rm -f storage/framework/down 2>/dev/null || true
+            php artisan up || true
+
+            echo "✓ Deploy ke support.meet-rc3id.id selesai!"
+
+      # ── 6. Update URL di .env semua repo setelah deploy ────────────────
+      # (hanya informasi — update manual di Hostinger .env dan GitHub Secrets)
+
+      # ── 7. Notifikasi hasil deploy (opsional) ──────────────────────────
+      - name: Notifikasi deploy sukses
+        if: success()
+        run: |
+          echo "✓ IT Work Hub berhasil di-deploy ke https://support.meet-rc3id.id"
+          echo "  URL monitor untuk Career RC3ID dan SiGaP TB:"
+          echo "  RC3ID_MONITOR_URL=https://support.meet-rc3id.id"
+
+      - name: Notifikasi deploy gagal
+        if: failure()
+        run: |
+          echo "✗ Deploy GAGAL — cek log di atas"
