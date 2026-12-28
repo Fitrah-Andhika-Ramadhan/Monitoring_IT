@@ -123,4 +123,11 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+
+    /*
+    |-------------------------------------------------------------------------
+    | Webhook Token — untuk menerima event dari repo Career RC3ID & SiGaP TB
+    |-------------------------------------------------------------------------
+    */
+    'webhook_token' => env('WEBHOOK_TOKEN', ''),
 ];
