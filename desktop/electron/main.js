@@ -21,11 +21,33 @@ function res(...parts) {
 }
 
 function phpBin() {
-  // Produksi: PHP ikut ter-bundle di resources/app/php/php.exe
-  // Dev: pakai PHP dari XAMPP
-  return isPackaged
-    ? res('app', 'php', 'php.exe')
-    : 'C:\\xampp\\php\\php.exe'
+  // Cari PHP di PATH system atau fallback ke XAMPP
+  const { execSync } = require('child_process')
+  
+  // Try: php dari PATH
+  try {
+    const phpPath = execSync('where php', { encoding: 'utf8' }).split('\n')[0].trim()
+    if (phpPath && fs.existsSync(phpPath)) {
+      return phpPath
+    }
+  } catch (e) {
+    // PHP tidak di PATH
+  }
+  
+  // Fallback: XAMPP
+  const xamppPhp = 'C:\\xampp\\php\\php.exe'
+  if (fs.existsSync(xamppPhp)) {
+    return xamppPhp
+  }
+  
+  // Fallback: Laragon
+  const laragonPhp = 'C:\\laragon\\bin\\php\\php-8.3.14-Win32-vs16-x64\\php.exe'
+  if (fs.existsSync(laragonPhp)) {
+    return laragonPhp
+  }
+  
+  // Last resort: prompt user
+  throw new Error('PHP tidak ditemukan. Install XAMPP atau tambahkan PHP ke PATH.')
 }
 
 function artisanDir() {
